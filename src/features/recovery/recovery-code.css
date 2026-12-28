@@ -1,0 +1,37 @@
+@media print {
+  body:has([data-documento-recuperacion])
+    *:not(:has([data-documento-recuperacion])):not([data-documento-recuperacion], [data-documento-recuperacion] *) {
+    display: none !important;
+  }
+
+  /* Eliminar las restricciones de layout para imprimir el código también desde el perfil. */
+  body:has([data-documento-recuperacion]),
+  body *:has([data-documento-recuperacion]) {
+    display: block !important;
+    position: static !important;
+    overflow: visible !important;
+    width: auto !important;
+    max-width: none !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    background: transparent !important;
+  }
+
+  [data-documento-recuperacion] {
+    width: 100%;
+    break-inside: avoid;
+  }
+
+  [data-documento-recuperacion],
+  [data-documento-recuperacion] * {
+    color: black !important;
+    background: transparent !important;
+    border-color: currentColor !important;
+    box-shadow: none !important;
+  }
+}
